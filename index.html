@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Bento Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+       <div class="user-profile">
+         <img src="https://i.pravatar.cc/150?img=68" alt="User Avatar" class="avatar">
+         <div class="user-info">
+           <span class="user-name">Alex Johnson</span>
+           <span class="user-role">Student</span>
+         </div>
+       </div>
+       <nav class="nav-links">
+         <a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a>
+         <a href="#"><i class="fas fa-book"></i> Courses</a>
+         <a href="#"><i class="fas fa-chart-pie"></i> Progress</a>
+         <a href="#"><i class="fas fa-cog"></i> Settings</a>
+       </nav>
+       <div class="sidebar-bottom">
+         <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Log out</a>
+       </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+       <header class="top-bar">
+          <h1 class="greeting">HELLO, ALEX!</h1>
+          <div class="header-right">
+            <div class="search-bar">
+              <i class="fas fa-search"></i>
+              <input type="text" placeholder="Search tasks, courses...">
+            </div>
+            <button id="toggle-theme" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+          </div>
+       </header>
+
+       <div class="bento-grid">
+         
+         <!-- Card 1: Priority Tasks (Top Left) -->
+         <section class="card glass-card priority-tasks">
+            <h2>Priority Tasks</h2>
+            <div class="task-input-row">
+              <input type="text" id="task-input" placeholder="What needs to be done?">
+              <button id="add-task" aria-label="Add task"><i class="fas fa-plus"></i></button>
+            </div>
+            <div class="filter-row">
+              <button id="filter-all" class="active">All</button>
+              <button id="filter-active">Active</button>
+              <button id="filter-completed">Completed</button>
+            </div>
+            <div id="task-counter" aria-live="polite"></div>
+            <div class="task-list-container">
+              <ul id="task-list"></ul>
+            </div>
+         </section>
+
+         <!-- Card 2: Upcoming Deadlines (Top Center) -->
+         <section class="card glass-card upcoming-deadlines">
+           <h2>Upcoming Deadlines</h2>
+           <ul class="deadline-list">
+             <li>
+               <div class="date-badge"><span>24</span><small>OCT</small></div>
+               <div class="deadline-info">
+                 <strong>Software Eng Project</strong>
+                 <span>09:00 AM</span>
+               </div>
+             </li>
+             <li>
+               <div class="date-badge"><span>26</span><small>OCT</small></div>
+               <div class="deadline-info">
+                 <strong>Math Assignment 4</strong>
+                 <span>11:59 PM</span>
+               </div>
+             </li>
+             <li>
+               <div class="date-badge"><span>28</span><small>OCT</small></div>
+               <div class="deadline-info">
+                 <strong>Physics Lab Report</strong>
+                 <span>02:00 PM</span>
+               </div>
+             </li>
+           </ul>
+         </section>
+
+         <!-- Card 3: Goal Tracking (Right Column) -->
+         <section class="card glass-card goal-tracking">
+           <h2>Goal Tracking</h2>
+           
+           <div class="goal-item">
+             <div class="goal-header">
+               <span>Attendance</span>
+               <strong>92%</strong>
+             </div>
+             <div class="progress-bar"><div class="fill" style="width: 92%; background: var(--primary-color);"></div></div>
+           </div>
+
+           <div class="goal-item">
+             <div class="goal-header">
+               <span>Homework</span>
+               <strong>85%</strong>
+             </div>
+             <div class="progress-bar"><div class="fill" style="width: 85%; background: #ff8fa3;"></div></div>
+           </div>
+
+           <div class="goal-item">
+             <div class="goal-header">
+               <span>Overall Rating</span>
+               <strong>A-</strong>
+             </div>
+             <div class="rating-stars">
+               <i class="fas fa-star active"></i>
+               <i class="fas fa-star active"></i>
+               <i class="fas fa-star active"></i>
+               <i class="fas fa-star active"></i>
+               <i class="fas fa-star-half-alt active"></i>
+             </div>
+           </div>
+
+           <div class="circular-progress-wrap">
+              <svg class="progress-ring" width="120" height="120">
+                <circle class="progress-ring-circle-bg" stroke="#ece6f0" stroke-width="10" fill="transparent" r="50" cx="60" cy="60"/>
+                <circle class="progress-ring-circle" id="progress-circle" stroke="#bfa2db" stroke-width="10" fill="transparent" r="50" cx="60" cy="60"/>
+              </svg>
+              <div class="progress-text">
+                 <span id="progress-percentage">0%</span>
+                 <small>Tasks</small>
+              </div>
+           </div>
+         </section>
+
+         <!-- Card 4: Calendar View / Timeline (Bottom Left + Center) -->
+         <section class="card glass-card calendar-view">
+            <h2>Timeline</h2>
+            <div class="timeline">
+              <div class="time-block active">
+                 <span class="time">09:00</span>
+                 <div class="event bg-purple">Data Structures Lecture</div>
+              </div>
+              <div class="time-block">
+                 <span class="time">11:00</span>
+                 <div class="event bg-pink">Study Session</div>
+              </div>
+              <div class="time-block">
+                 <span class="time">14:00</span>
+                 <div class="event bg-blue">Team Meeting (SE Project)</div>
+              </div>
+            </div>
+         </section>
+       </div>
+    </main>
+  </div>
+
+  <!-- AI Assistant -->
+  <button id="ai-assistant" onclick="toggleChat()" aria-label="Open AI Assistant">
+    <i class="fas fa-robot" aria-hidden="true"></i>
+  </button>
+
+  <div id="chat-popup" class="chat-popup" role="dialog" aria-hidden="true" aria-label="AI assistant chat">
+    <div class="chat-header">
+      <h2>AI Assistant</h2>
+      <button onclick="toggleChat()" aria-label="Close chat" style="background:transparent;border:none;color:var(--text-main);font-size:20px;cursor:pointer;">✖</button>
+    </div>
+    <div class="chat-body">
+      <div id="chat-messages" aria-live="polite"></div>
+      <div class="chat-input-wrapper">
+        <input type="text" id="chat-input" placeholder="Ask me anything..." aria-label="Chat input">
+        <button onclick="sendMessage()" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Improved fonts and typography -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — To‑Do List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* local overrides for About page */
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg,#e6f7ea,#f7fff3); }
+    nav { margin-bottom: 18px; }
+    .container {
+      max-width: 900px; margin: 28px auto; padding: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,255,250,0.85));
+      border-radius: 18px; box-shadow: 0 18px 48px rgba(46,125,50,0.06);
+    }
+    .hero {
+      display: flex; gap:20px; align-items:center;
+    }
+    .hero .headline { font-family: 'Playfair Display', serif; font-size: 32px; color:#2e7d32; margin:0; }
+    .hero p { margin:6px 0 0 0; color:#4a4a4a; font-size:15px; line-height:1.6; }
+    .about-grid { display:grid; grid-template-columns: 1fr 320px; gap:20px; margin-top:18px; align-items:start; }
+    .card { background:#fff; border-radius:12px; padding:14px; box-shadow:0 8px 24px rgba(0,0,0,0.04); }
+    .decor { width:100%; height:120px; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="120"><rect rx="18" width="600" height="120" fill="%23e6f7ea"/><circle cx="540" cy="30" r="20" fill="%23ffd54f"/></svg>'); background-size:cover; border-radius:10px; margin-bottom:12px; }
+    @media (max-width:800px){ .about-grid { grid-template-columns: 1fr; } .hero { flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="reminders.html">Reminders</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <div>
+        <h1 class="headline">About This App</h1>
+        <p>Built with a nature-inspired aesthetic — soft greens, warm sun tones and botanical accents. The app focuses on clarity, calm and productivity.</p>
+      </div>
+      <div style="text-align:right;">
+        <div style="width:84px;height:84px;border-radius:16px;background:linear-gradient(135deg,#dff7e6,#bfecc4);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(46,125,50,0.06);">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20" stroke="#2e7d32" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12a7 7 0 0 1 14 0" stroke="#76c893" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="about-grid">
+      <div>
+        <div class="card">
+          <h3 style="margin-top:0;color:#2e7d32;font-family:'Playfair Display', serif;">Design Philosophy</h3>
+          <p>Minimal, nature-first UI: rounded cards, soft drop shadows, readable typography and calming color palette. Accessibility and responsiveness are priorities.</p>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h3 style="margin-top:0;color:#2e7d32;font-family:'Playfair Display', serif;">Features</h3>
+          <ul>
+            <li>Add, edit, delete tasks</li>
+            <li>LocalStorage persistence</li>
+            <li>Reminders page and AI assistant</li>
+            <li>Light/Dark theme and fluid animations</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <div class="decor" role="img" aria-label="Sun and field decorative graphic"></div>
+          <h4 style="margin:8px 0 6px 0;color:#2e7d32;">Plant‑inspired theme</h4>
+          <p style="margin:0;color:#4a4a4a;font-size:14px;">Subtle greens, warm highlight tones and botanical accents create a calm workspace to help you focus.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

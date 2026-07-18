@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS `todo_xamp` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `todo_xamp`;
+
+CREATE TABLE IF NOT EXISTS `tasks` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `text` TEXT NOT NULL,
+  `completed` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - To-Do List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            padding: 10px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff7e5f;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        button {
+            border: none;
+            background-color: #ff7e5f;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            background-color: #feb47b;
+            box-shadow: 0 0 10px rgba(255, 126, 95, 0.5);
+        }
+
+        input, textarea {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            margin: 10px 0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: white;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        li.completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .dark-mode {
+            background-color: #333;
+            color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p>If you have any questions or feedback, feel free to reach out!</p>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadTasks);
+        document.getElementById('add-task').addEventListener('click', addTask);
+        document.getElementById('toggle-theme').addEventListener('click', toggleTheme);
+        document.getElementById('filter-all').addEventListener('click', () => filterTasks('all'));
+        document.getElementById('filter-active').addEventListener('click', () => filterTasks('active'));
+        document.getElementById('filter-completed').addEventListener('click', () => filterTasks('completed'));
+
+        function addTask() {
+            const taskInput = document.getElementById('task-input');
+            const taskText = taskInput.value.trim();
+            if (taskText === '') return;
+
+            const taskList = document.getElementById('task-list');
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>${taskText} <small class="task-date">${new Date().toLocaleString()}</small></span>
+                <button onclick="deleteTask(this)"><i class="fas fa-trash"></i></button>
+            `;
+            li.addEventListener('click', () => toggleComplete(li));
+            taskList.appendChild(li);
+            taskInput.value = '';
+            saveToLocalStorage();
+            updateTaskCounter();
+        }
+
+        function deleteTask(button) {
+            const li = button.parentElement;
+            li.remove();
+            saveToLocalStorage();
+            updateTaskCounter();
+        }
+
+        function toggleComplete(li) {
+            li.classList.toggle('completed');
+            saveToLocalStorage();
+        }
+
+        function saveToLocalStorage() {
+            const tasks = [];
+            document.querySelectorAll('#task-list li').forEach(li => {
+                tasks.push({
+                    text: li.firstChild.textContent,
+                    completed: li.classList.contains('completed')
+                });
+            });
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        function loadTasks() {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            tasks.forEach(task => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>${task.text} <small class="task-date">${new Date().toLocaleString()}</small></span>
+                    <button onclick="deleteTask(this)"><i class="fas fa-trash"></i></button>
+                `;
+                if (task.completed) li.classList.add('completed');
+                li.addEventListener('click', () => toggleComplete(li));
+                document.getElementById('task-list').appendChild(li);
+            });
+            updateTaskCounter();
+        }
+
+        function updateTaskCounter() {
+            const totalTasks = document.querySelectorAll('#task-list li').length;
+            const completedTasks = document.querySelectorAll('#task-list li.completed').length;
+            document.getElementById('task-counter').textContent = `${totalTasks - completedTasks} tasks remaining`;
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+    </script>
+</body>
+</html>
